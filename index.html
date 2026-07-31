@@ -1,0 +1,290 @@
+<!--
+    *  -----------------------------------------  *
+    *  -----  index.html  --  /index.html  -----  *
+    *  -----------------------------------------  *
+-->
+
+
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="my Person Notes — gestor de notas personales con etiquetas.">
+    <title>my Person Notes — Gestor de notas</title>
+    <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    
+    <script>
+        
+        (function () {
+            try {
+                var tema = localStorage.getItem("my-person-notes-theme");
+                if (tema !== "light" && tema !== "dark") {
+                    tema = "dark";
+                }
+                document.documentElement.setAttribute("data-theme", tema);
+            } catch (error) {
+                document.documentElement.setAttribute("data-theme", "dark");
+            }
+        })();
+
+    </script>
+
+</head>
+
+<body>
+    <div class="app">
+        <aside class="sidebar" id="sidebar" aria-label="Navegación principal">
+            <div class="sidebar__header">
+                <div class="sidebar__brand-row">
+                    <img class="sidebar__logo" src="assets/img/logo.svg" width="36" height="36" alt="">
+                    <div>
+                        <p class="sidebar__brand">my Person Notes</p>
+                        <p class="sidebar__subtitle">Espacio personal</p>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="sidebar__nav" aria-label="Vistas">
+                <ul class="nav-list" id="nav-list">
+                    <li>
+                        <button type="button" class="nav-item nav-item--active" data-vista="todas">
+                            <span class="nav-item__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                                    <path d="M4 6h16M4 12h16M4 18h10" />
+                                </svg>
+                            </span>
+                            <span class="nav-item__label">Todas las notas</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="nav-item" data-vista="favoritos">
+                            <span class="nav-item__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                                    <path
+                                        d="M12 3.5l2.6 5.3 5.9.9-4.3 4.2 1 5.8L12 16.9 6.8 19.7l1-5.8L3.5 9.7l5.9-.9L12 3.5z" />
+                                </svg>
+                            </span>
+                            <span class="nav-item__label">Favoritos</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="nav-item" data-vista="archivo">
+                            <span class="nav-item__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                                    <path d="M4 7h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7z" />
+                                    <path d="M2 7h20l-1.5-3H3.5L2 7z" />
+                                    <path d="M12 11v6M9 14h6" />
+                                </svg>
+                            </span>
+                            <span class="nav-item__label">Archivadas</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button type="button" class="nav-item" data-vista="papelera">
+                            <span class="nav-item__icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                                    <path d="M4 7h16M9 7V5h6v2M8 7l1 12h6l1-12" />
+                                </svg>
+                            </span>
+                            <span class="nav-item__label">Papelera</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
+
+            <section class="sidebar__tags" aria-labelledby="tags-title">
+                <h2 class="sidebar__section-title" id="tags-title">Etiquetas</h2>
+                <ul class="tag-filter" id="tag-filter"></ul>
+                <button type="button" class="btn-nueva-etiqueta" id="btn-nueva-etiqueta">
+                    <span class="btn-nueva-etiqueta__icon" aria-hidden="true">+</span>
+                    Nueva etiqueta
+                </button>
+            </section>
+
+            <div class="sidebar__footer">
+                <button type="button" class="nav-item nav-item--footer" id="btn-ajustes">
+                    <span class="nav-item__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <circle cx="12" cy="12" r="3" />
+                            <path
+                                d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9c.3.6.9 1 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z" />
+                        </svg>
+                    </span>
+                    <span class="nav-item__label">Ajustes</span>
+                </button>
+                <button type="button" class="nav-item nav-item--footer" id="btn-ayuda">
+                    <span class="nav-item__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M9.5 9.5a2.5 2.5 0 1 1 3.8 2.1c-.8.5-1.3 1-1.3 2v.4" />
+                            <circle cx="12" cy="17" r="0.8" fill="currentColor" stroke="none" />
+                        </svg>
+                    </span>
+                    <span class="nav-item__label">Ayuda</span>
+                </button>
+            </div>
+        </aside>
+
+        <div class="app__main">
+            <header class="topbar">
+                <button type="button" class="topbar__menu" id="btn-menu" aria-label="Abrir menú"
+                    aria-controls="sidebar" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <label class="search" for="buscar-notas">
+                    <span class="search__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <circle cx="11" cy="11" r="7" />
+                            <path d="M20 20l-3.5-3.5" />
+                        </svg>
+                    </span>
+                    <input type="search" id="buscar-notas" class="search__input" placeholder="Buscar notas..."
+                        autocomplete="off">
+                </label>
+                <button type="button" class="topbar__theme" id="btn-tema" aria-label="Cambiar a modo claro">
+                    <span class="topbar__theme-icon topbar__theme-icon--sun" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <circle cx="12" cy="12" r="4" />
+                            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                        </svg>
+                    </span>
+                    <span class="topbar__theme-icon topbar__theme-icon--moon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75">
+                            <path d="M21 14.5A8.5 8.5 0 0 1 9.5 3 7 7 0 1 0 21 14.5z" />
+                        </svg>
+                    </span>
+                </button>
+                <button type="button" class="btn btn--primary topbar__cta" id="btn-nueva-nota">Nueva nota</button>
+            </header>
+
+            <main class="content">
+                <h1 class="content__title" id="vista-titulo">Todas las notas</h1>
+                <p class="content__empty" id="lista-vacia" hidden>No hay notas en esta vista.</p>
+                <div class="note-grid" id="note-grid" aria-live="polite"></div>
+            </main>
+        </div>
+    </div>
+
+    <button type="button" class="fab" id="btn-fab-nueva" aria-label="Nueva nota">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M12 5v14M5 12h14" />
+        </svg>
+    </button>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <div class="modal-overlay" id="modal-nota" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-nota-titulo">
+            <h2 class="modal__title" id="modal-nota-titulo">Nueva nota</h2>
+            <form class="modal__form" id="form-nota" novalidate>
+                <div class="field">
+                    <label class="field__label" for="nota-titulo">Título</label>
+                    <input class="field__input" type="text" id="nota-titulo" name="titulo" maxlength="120" required>
+                    <p class="field__error" id="error-titulo" hidden></p>
+                </div>
+                <div class="field">
+                    <label class="field__label" for="nota-contenido">Contenido</label>
+                    <textarea class="field__textarea" id="nota-contenido" name="contenido" rows="6"
+                        maxlength="5000"></textarea>
+                </div>
+                <fieldset class="field field--tags">
+                    <legend class="field__label">Etiquetas</legend>
+                    <div class="tag-picker" id="tag-picker"></div>
+                    <button type="button" class="btn btn--secondary btn--small" id="btn-nueva-etiqueta-nota">
+                        Crear etiqueta
+                    </button>
+                </fieldset>
+                <div class="modal__actions">
+                    <button type="button" class="btn btn--secondary" id="btn-cancelar-nota">Cancelar</button>
+                    <button type="submit" class="btn btn--primary" id="btn-guardar-nota">Guardar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-etiqueta" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-etiqueta-titulo">
+            <h2 class="modal__title" id="modal-etiqueta-titulo">Nueva etiqueta</h2>
+            <form class="modal__form" id="form-etiqueta" novalidate>
+                <div class="field">
+                    <label class="field__label" for="etiqueta-nombre">Nombre</label>
+                    <input class="field__input" type="text" id="etiqueta-nombre" name="nombre" maxlength="40"
+                        required>
+                    <p class="field__error" id="error-etiqueta" hidden></p>
+                </div>
+                <fieldset class="field field--colors">
+                    <legend class="field__label">Color</legend>
+                    <div class="color-picker" id="color-picker" role="radiogroup" aria-label="Color de la etiqueta">
+                    </div>
+                </fieldset>
+                <div class="modal__actions">
+                    <button type="button" class="btn btn--secondary" id="btn-cancelar-etiqueta">Cancelar</button>
+                    <button type="submit" class="btn btn--primary" id="btn-guardar-etiqueta">Crear</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-confirmar" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-confirmar-titulo"
+            aria-describedby="modal-confirmar-desc">
+            <h2 class="modal__title" id="modal-confirmar-titulo">Confirmar</h2>
+            <p class="modal__text" id="modal-confirmar-desc"></p>
+            <div class="modal__actions">
+                <button type="button" class="btn btn--secondary" id="btn-cancelar-confirmar">Cancelar</button>
+                <button type="button" class="btn btn--danger" id="btn-aceptar-confirmar">Confirmar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-ajustes" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-ajustes-titulo">
+            <h2 class="modal__title" id="modal-ajustes-titulo">Ajustes</h2>
+            <p class="modal__text">Tus notas se guardan solo en este dispositivo (almacenamiento local del navegador).
+                No se envían a ningún servidor.</p>
+            <div class="theme-switch" role="group" aria-labelledby="tema-label">
+                <p class="theme-switch__label" id="tema-label">Apariencia</p>
+                <div class="theme-switch__options">
+                    <button type="button" class="theme-switch__btn" id="btn-tema-oscuro" data-tema="dark">
+                        Modo oscuro
+                    </button>
+                    <button type="button" class="theme-switch__btn" id="btn-tema-claro" data-tema="light">
+                        Modo claro
+                    </button>
+                </div>
+            </div>
+            <div class="modal__actions">
+                <button type="button" class="btn btn--danger" id="btn-vaciar-datos">Vaciar todas las notas</button>
+                <button type="button" class="btn btn--secondary" id="btn-cerrar-ajustes">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal-overlay" id="modal-ayuda" hidden>
+        <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-ayuda-titulo">
+            <h2 class="modal__title" id="modal-ayuda-titulo">Ayuda</h2>
+            <ul class="modal__list">
+                <li>Crea notas con el botón «Nueva nota».</li>
+                <li>Crea etiquetas propias desde la barra lateral o al editar una nota.</li>
+                <li>Asigna etiquetas y filtra desde la barra lateral.</li>
+                <li>Usa la búsqueda para encontrar texto en título o contenido.</li>
+                <li>Marca favoritos, archiva o envía a la papelera desde cada tarjeta.</li>
+                <li>En la papelera puedes restaurar o eliminar de forma definitiva.</li>
+            </ul>
+            <div class="modal__actions">
+                <button type="button" class="btn btn--primary" id="btn-cerrar-ayuda">Entendido</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/main.js"></script>
+
+</body>
+
+</html>
